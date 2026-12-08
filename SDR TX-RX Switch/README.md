@@ -240,6 +240,9 @@ results presented in this report, particularly the RF leakage
 during automatic switching, impedance mismatch in Dual Receive
 mode and the benefits of pre-keyed external PTT control.
 
+I wish I had come across this blog post earlier.  
+Unfortunately, I only discovered it *after* completing my own tests...
+
 ### Reverse-engineered schematic
 
 ![SDR TX/RX Switch Schematic](./images/sdr-tx-rx-switch-schematic.png)
