@@ -263,9 +263,12 @@ All credit goes to the original author.*
 
 **Final status of this report: J5 OPEN, SDRplay disconnected. Safe operation with an actual receiver has not been validated.**
 
-**Is it good or bad? Definitely my biggest purchase fail of 2026!**
+---
 
-**A device designed to protect your SDR that might actually destroy it.**
+## Is it good or bad?
+
+Definitely my biggest purchase fail of 2026!  
+A device designed to protect your SDR that might actually destroy it.
 
 ---
 
