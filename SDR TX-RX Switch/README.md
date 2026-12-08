@@ -37,7 +37,7 @@ Generic SDR TX/RX antenna-sharing switch, sold through Banggood and AliExpress. 
 
 ## 1. Objective
 
-Evaluate the SDR Transceiver Switch / Antenna Sharer (nominally 100 W, DC–160 MHz) before connecting an SDRplay RSPdx-R2 to an antenna shared with the CRT transceiver. Tests cover impedance matching, isolation, RF sensing thresholds and RF leakage during switching.
+Evaluate the SDR Transceiver Switch / Antenna Sharer (nominally 100 W, DC–160 MHz) before connecting an SDRplay RSPdx-R2 to an antenna shared with the CRT SS9900V transceiver. Tests cover impedance matching, isolation, RF sensing thresholds and RF leakage during switching.
 
 ## 2. J5 jumper configuration
 
@@ -52,7 +52,7 @@ Initial continuity tests cover both configurations. Instrumented transmitter tes
 
 ## 3. Equipment
 
-- CRT transceiver, FM mode.
+- CRT SS9900V transceiver, FM mode.
 - QSV SWR-120 digital power/SWR meter.
 - Nissei RX-503 analogue power/SWR meter, AVG/PEP.
 - OWON DGE1060 RF signal generator.
@@ -60,7 +60,7 @@ Initial continuity tests cover both configurations. Instrumented transmitter tes
 - External 20 dB SMA attenuator.
 - 50 Ω dummy load and Sirio GPS 1/2 antenna.
 
-The antenna tuner and linear amplifier were removed from the CRT test chain. The RSPdx-R2 was not connected.
+The antenna tuner and linear amplifier were removed from the CRT SS9900V test chain. The RSPdx-R2 was not connected.
 
 ## 4. DC continuity measurements
 
@@ -110,7 +110,7 @@ The theoretical loss per branch for two ideal 50 Ω loads connected in parallel 
 
 ### 6.1 Baseline with dummy load, without switch
 
-CRT → QSV SWR-120 → dummy load.
+CRT SS9900V → QSV SWR-120 → dummy load.
 
 | Approximate power | SWR |
 |---:|---:|
@@ -156,7 +156,7 @@ With the antenna connected to ANT and the SDR output terminated, the relay engag
 
 Changing from a dummy load to an antenna while simultaneously terminating the SDR output prevents attributing the threshold change exclusively to either factor.
 
-## 7. CRT transmitter tests — 28.000 MHz
+## 7. CRT SS9900V transmitter tests — 28.000 MHz
 
 ### 7.1 Baseline without switch
 
