@@ -58,9 +58,8 @@ Initial continuity tests cover both configurations. Instrumented transmitter tes
 - OWON DGE1060 RF signal generator.
 - tinySA Ultra+ spectrum analyser.
 - External 20 dB SMA attenuator.
-- 50 Ω dummy load and Sirio GPS 1/2 antenna.
-
-The antenna tuner and linear amplifier were removed from the CRT SS9900V test chain. The RSPdx-R2 was not connected.
+- 50 Ω / 200 W dummy load.
+- Sirio GPS 1/2λ antenna.
 
 ## 4. DC continuity measurements
 
