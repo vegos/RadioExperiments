@@ -9,6 +9,8 @@
 
 Generic SDR TX/RX antenna-sharing switch, sold through Banggood and AliExpress. The specifications below are transcribed from the Banggood product listing supplied by the tester; they are advertised claims, not independently verified ratings.
 
+![SDR TX/RX Switch](./images/SDR%20TX_RX%20Switch%20Hardware.png)
+
 ### Advertised Specifications
 
 | Parameter | Advertised specification |
