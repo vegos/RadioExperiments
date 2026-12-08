@@ -28,6 +28,9 @@ Antenna-related experiments: tuning, comparisons, installation notes and support
 - [`Antennas/ATU-130_AntennaTuner`](./Antennas/ATU-130_AntennaTuner)  
   ATU-130 Automatic Antenna Tuner. How It Really Works (tests, measurement etc).
 
+- ['SDR TX/RX Switch'](https://github.com/vegos/RadioExperiments/blob/main/SDR%20TX-RX%20Switch)  
+  Generic/OEM SDR TX/RX Switch. How it performs, is it good? (hint, no it isn't!)
+  
 ---
 
 ## MiniATS
