@@ -27,13 +27,13 @@ Generic SDR TX/RX antenna-sharing switch, sold through Banggood and AliExpress. 
 
 **Note:** The listing labels the timing figures as an RF sensing threshold, but provides no activation threshold in watts or dBm. The isolation and insertion-loss specifications apply at 144 MHz, not at the frequencies used in this report. The listing does not establish whether these specifications apply to both J5 configurations.
 
-### Advertised package contents
+### Package contents
 
 - 1 × SDR TX/RX switch unit
-- 4 × audio/headphone cables
-- 1 × RG174 SMJ / SMAJ cable, 60 cm (connector notation as listed)
-- 1 × power supply (US / EU)
-- 1 × BNC to SMA-JK adapter (connector notation as listed)
+- 4 × audio/headphone cables (with 3.5mm jack)
+- 1 × RG174 SMA to SMA cable, 60 cm
+- 1 × 12V power supply
+- 1 × BNC to SMA adapter 
 
 ## 1. Objective
 
@@ -46,7 +46,9 @@ Evaluate the SDR Transceiver Switch / Antenna Sharer (nominally 100 W, DC–160 
 | OPEN — jumper removed | Dual Receive |
 | SHORT — jumper installed | Normal Operation |
 
-**Current configuration: J5 OPEN (jumper physically removed).** All transmitter tests involving the switch below were performed in this configuration. Initial continuity tests cover both configurations. Instrumented transmitter testing in Normal Operation is pending.
+**Current configuration: J5 OPEN (jumper physically removed).**  
+All transmitter tests involving the switch below were performed in this configuration.  
+Initial continuity tests cover both configurations. Instrumented transmitter testing in Normal Operation is pending.
 
 ## 3. Equipment
 
@@ -206,7 +208,49 @@ The 1.1 W reading at the SDR output versus 1.04 W at the input is physically inc
 - **TX matching:** approximately 1.19–1.21 SWR at 28 MHz with the relay engaged. At 27.155 MHz, the antenna itself already exhibits an SWR of 1.8.
 - **Safety:** J5 OPEN with RF sensing alone is rejected as a safe configuration for the RSPdx-R2. Pre-keyed PTT switching is preferable, but isolation and timing must be verified before connecting the receiver.
 
-## 9. Pending tests
+## 9. Independent Analysis and Reverse-Engineered Schematic
+
+An independent technical analysis of the same SDR TX/RX Switch
+was published by **KA7OEI** on February 16, 2025, including
+a reverse-engineered circuit schematic.
+
+**Reference:** [Ali Express "SDR TX/RX Switch" - A design NOT well thought out...](https://ka7oei.blogspot.com/2025/02/ali-express-sdr-txrx-switch-design-not.html)
+
+### Key findings
+
+- **J5 OPEN:** The transceiver and SDR are connected in parallel
+  during reception, without a proper RF splitter.
+- **J5 SHORT:** The RADIO port remains unterminated during RX,
+  potentially exposing the transmitter to extremely high SWR
+  and causing relay hot-switching when RF sensing is used.
+- **SDR protection:** Transmitted RF can reach the SDR input
+  before the relay switches. No adequate RF protection
+  circuitry is provided.
+- **RF sensing:** The short release delay may cause relay
+  chatter during SSB and CW transmissions.
+- **External PTT:** Hardware PTT control is essential for
+  Dual Receive operation, although additional SDR protection
+  is strongly recommended.
+- **Hardware bug:** Removing J5 while powered may leave K1
+  energized through D8 and R4. The author suggests replacing
+  R4 with a 10 kΩ resistor.
+
+These findings are consistent with several of the experimental
+results presented in this report, particularly the RF leakage
+during automatic switching, impedance mismatch in Dual Receive
+mode and the benefits of pre-keyed external PTT control.
+
+### Reverse-engineered schematic
+
+![SDR TX/RX Switch Schematic](./images/sdr-tx-rx-switch-schematic.png)
+
+*Figure: Reverse-engineered schematic by KA7OEI,
+originally published on February 16, 2025 (Figure 3).
+All credit goes to the original author.*
+
+![Inside the SDR TX/RX Switch](./images/Detailed%20Green%20PCB%20with%20Relays%20and%20Connectors.png)
+
+## 10. Pending tests
 
 - [ ] Reinstall J5 (SHORT / Normal Operation) with power disconnected.
 - [ ] Repeat measurements under identical conditions at 28 MHz.
